@@ -713,6 +713,8 @@ window.Fireworks = (function () {
   function scene3() {
     var d = card(LETTER2);
     at(7500, function () { fold(d); });
+    /* tombol muncul saat pesawat kedua mulai terbang */
+    at(8600, function () { closeBtn.hidden = false; closeBtn.focus(); });
   }
   function scene4() {
     el("div", "big").textContent = "2027";
@@ -723,8 +725,6 @@ window.Fireworks = (function () {
       im.src = p.src; im.alt = p.cap;
       im.animate([{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 1, offset: .8 }, { opacity: 0 }], { duration: 2800, fill: "both" });
       at(2800, function () { im.remove(); });
-      /* tombol baru muncul setelah semua foto tampil */
-      if (i === PHOTOS.length) at(2800, function () { closeBtn.hidden = false; closeBtn.focus(); });
       at(2300, next);
     })();
   }
